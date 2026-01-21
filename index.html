@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SECURE SERVICE</title>
+    <link rel="icon" type="image/x-icon" href="planet.png">
+    <!-- 1. TAILWIND CSS (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- 2. FONTS (CDN) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@100..800&family=Oswald:wght@200..700&display=swap" rel="stylesheet">
+
+    <!-- 3. CONFIG & CUSTOM STYLES -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'void': '#050505',
+                        'neon-green': '#00ff41',
+                        'neon-pink': '#ff0055',
+                        'neon-cyan': '#00ffff',
+                        'dark-gray': '#111111',
+                    },
+                    fontFamily: {
+                        'mono': ['"JetBrains Mono"', 'monospace'],
+                        'display': ['"Oswald"', 'sans-serif'],
+                    },
+                    backgroundImage: {
+                        'grid-pattern': "linear-gradient(to right, #111 1px, transparent 1px), linear-gradient(to bottom, #111 1px, transparent 1px)",
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* CORE SETTINGS */
+        body {
+            background-color: #050505;
+            color: #e5e5e5;
+            cursor: none; /* Hide default cursor */
+            overflow-x: hidden;
+        }
+
+        ::selection {
+            background: #00ff41;
+            color: #000;
+        }
+
+        /* CUSTOM CURSOR */
+        #cursor {
+            pointer-events: none;
+            mix-blend-mode: difference;
+            z-index: 9999;
+        }
+
+        /* SCROLLBAR HIDE */
+        ::-webkit-scrollbar {
+            width: 0px;
+            background: transparent;
+        }
+
+        /* CRT SCANLINE EFFECT */
+        .scanlines {
+            background: linear-gradient(
+                to bottom,
+                rgba(255,255,255,0),
+                rgba(255,255,255,0) 50%,
+                rgba(0,0,0,0.2) 50%,
+                rgba(0,0,0,0.2)
+            );
+            background-size: 100% 4px;
+            pointer-events: none;
+        }
+
+        /* GLITCH ANIMATION KEYFRAMES */
+        @keyframes glitch-anim-1 {
+            0% { clip-path: inset(20% 0 80% 0); transform: translate(-2px, 1px); }
+            20% { clip-path: inset(60% 0 10% 0); transform: translate(2px, -1px); }
+            40% { clip-path: inset(40% 0 50% 0); transform: translate(-2px, 2px); }
+            60% { clip-path: inset(80% 0 5% 0); transform: translate(2px, -2px); }
+            80% { clip-path: inset(10% 0 70% 0); transform: translate(-1px, 1px); }
+            100% { clip-path: inset(30% 0 50% 0); transform: translate(1px, -1px); }
+        }
+
+        .glitch-text {
+            position: relative;
+        }
+        
+        .glitch-text::before,
+        .glitch-text::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #050505;
+        }
+
+        .glitch-text::before {
+            left: 2px;
+            text-shadow: -1px 0 #ff0055;
+            clip-path: inset(0);
+            animation: glitch-anim-1 2s infinite linear alternate-reverse;
+        }
+
+        .glitch-text::after {
+            left: -2px;
+            text-shadow: -1px 0 #00ffff;
+            clip-path: inset(0);
+            animation: glitch-anim-1 3s infinite linear alternate-reverse;
+        }
+        
+        /* Utility for sticky stack */
+        .card-stack-offset {
+            top: 0; /* Fallback */
+        }
+    </style>
+</head>
+<body class="font-mono antialiased">
+
+    <!-- OVERLAYS -->
+    <div class="fixed inset-0 scanlines z-50 opacity-20 pointer-events-none h-screen w-screen"></div>
+    <div id="cursor" class="fixed top-0 left-0 w-8 h-8 border border-neon-green rounded-full flex items-center justify-center transform -translate-x-1/2 -translate-y-1/2 pointer-events-none transition-transform duration-75">
+        <div class="w-1 h-1 bg-neon-green"></div>
+    </div>
+
+    <!-- NAVIGATION -->
+    <nav class="fixed top-0 left-0 w-full p-6 flex justify-between items-center z-40 mix-blend-difference">
+        <div class="text-xl font-bold tracking-tighter text-neon-green animate-pulse">
+            &lt;ROOT/USER&gt;
+        </div>
+        <div class="flex gap-6 text-sm">
+            <a href="#about" class="hover:text-neon-green hover:underline decoration-neon-pink transition-all">KERNEL</a>
+            <a href="#projects" class="hover:text-neon-green hover:underline decoration-neon-pink transition-all">PAYLOAD</a>
+            <a href="#contact" class="hover:text-neon-green hover:underline decoration-neon-pink transition-all">HANDSHAKE</a>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT WRAPPER (LENIS) -->
+    <main id="smooth-wrapper">
+        <div id="smooth-content">
+
+            <!-- HERO SECTION: THE BREACH -->
+            <section id="hero" class="relative h-screen flex flex-col items-center justify-center overflow-hidden bg-void bg-[size:40px_40px] bg-grid-pattern">
+                <div class="absolute inset-0 bg-gradient-to-t from-void via-transparent to-transparent"></div>
+                
+                <div class="z-10 text-center px-4">
+                    <p class="text-neon-green text-xs md:text-sm tracking-[0.3em] mb-4 hacker-scramble">INITIALIZING SYSTEM OVERRIDE...</p>
+                    <h1 class="text-5xl md:text-8xl font-display font-bold uppercase tracking-tighter mb-2 text-white glitch-text" data-text="CYBER_SENTINEL">
+                        CYBER_SENTINEL
+                    </h1>
+                    <h2 class="text-xl md:text-2xl text-gray-400 font-light mt-4">
+                        <span class="text-neon-pink">&gt;</span> Red Team <span class="text-gray-600">|</span> Blue Team <span class="text-gray-600">|</span> All-Rounder
+                    </h2>
+                </div>
+
+                <!-- Scroll Indicator -->
+                <div class="absolute bottom-10 animate-bounce">
+                    <p class="text-[10px] text-gray-500 tracking-widest">SCROLL TO DECRYPT</p>
+                </div>
+            </section>
+
+            <!-- ABOUT SECTION: THE KERNEL -->
+            <section id="about" class="min-h-screen flex flex-col md:flex-row items-center justify-center px-6 py-24 bg-dark-gray border-t border-gray-900 relative">
+                
+                <!-- Decor -->
+                <div class="absolute top-0 right-0 p-4 text-xs text-gray-700 font-mono text-right opacity-50">
+                    ID: 0x4F2A<br>STATUS: ACTIVE<br>UPTIME: 99.9%
+                </div>
+
+                <div class="w-full md:w-1/2 p-8 md:p-16 border-l-2 border-neon-green bg-void/50 backdrop-blur-sm max-w-2xl">
+                    <h3 class="text-neon-green text-sm tracking-widest mb-6 font-bold">&lt;SYSTEM_INFO&gt;</h3>
+                    <p class="text-lg md:text-xl leading-relaxed text-gray-300 mb-6">
+                        I don't just find vulnerabilities; I neutralize them. Operating at the intersection of offensive strikes and defensive fortification.
+                    </p>
+                    <p class="text-gray-400 text-sm mb-8 leading-relaxed">
+                        With an "All-Rounder" architecture, I bridge the gap between aggressive penetration testing and robust SOC compliance. Your digital frontier is my playground—and my responsibility.
+                    </p>
+
+                    <!-- Skill Grid -->
+                    <div class="grid grid-cols-2 gap-4 text-xs font-mono">
+                        <div class="border border-gray-800 p-2 hover:bg-neon-green hover:text-black transition-colors cursor-pointer">
+                            [+] PENTESTING
+                        </div>
+                        <div class="border border-gray-800 p-2 hover:bg-neon-cyan hover:text-black transition-colors cursor-pointer">
+                            [+] THREAT INTEL
+                        </div>
+                        <div class="border border-gray-800 p-2 hover:bg-neon-pink hover:text-black transition-colors cursor-pointer">
+                            [+] DEVSECOPS
+                        </div>
+                        <div class="border border-gray-800 p-2 hover:bg-white hover:text-black transition-colors cursor-pointer">
+                            [+] FORENSICS
+                        </div>
+                    </div>
+                </div>
+            </section><br>
+
+            <!-- SHOWCASE: THE PAYLOAD (Sticky Stack) -->
+            <section id="projects" class="relative bg-void">
+                <div class="py-24 px-6 md:px-12 max-w-7xl mx-auto">
+                    <h2 class="text-4xl md:text-6xl font-display font-bold text-white mb-16 border-b border-gray-800 pb-8">
+                        DEPLOYED PAYLOADS <span class="text-neon-green text-lg align-top blinking-cursor">_</span>
+                    </h2>
+
+                    <!-- PROJECT 1 -->
+                    <div class="sticky top-0 h-screen flex items-center justify-center py-10 card-project">
+                        <div class="w-full h-full md:h-[80vh] bg-neutral-900 border border-gray-800 relative overflow-hidden group">
+                            <!-- Background Image Mockup -->
+                            <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=2070&auto=format&fit=crop')] bg-cover bg-center opacity-30 group-hover:opacity-60 transition-opacity duration-500 grayscale group-hover:grayscale-0"></div>
+                            <div class="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent"></div>
+                            
+                            <div class="relative z-10 p-8 md:p-16 h-full flex flex-col justify-end">
+                                <div class="text-neon-green text-xs font-bold tracking-widest mb-2">CASE_STUDY_01</div>
+                                <h3 class="text-3xl md:text-5xl font-display font-bold text-white mb-4 group-hover:text-neon-green transition-colors">
+                                    ENTERPRISE RED TEAM ASSAULT
+                                </h3>
+                                <p class="text-gray-400 max-w-xl mb-6">
+                                    Simulated a full-scale APT attack on a Fortune 500 financial infrastructure. Bypassed 3 layers of WAF and gained domain admin access in 48 hours.
+                                </p>
+                                <div class="flex gap-4">
+                                    <span class="px-3 py-1 border border-neon-pink text-neon-pink text-xs">COBALT STRIKE</span>
+                                    <span class="px-3 py-1 border border-gray-600 text-gray-400 text-xs">ACTIVE DIRECTORY</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PROJECT 2 -->
+                    <div class="sticky top-0 h-screen flex items-center justify-center py-10 card-project">
+                        <div class="w-full h-full md:h-[80vh] bg-neutral-900 border border-gray-800 relative overflow-hidden group">
+                             <!-- Background Image Mockup -->
+                             <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1558494949-ef010cbdcc31?q=80&w=1334&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D')] bg-cover bg-center opacity-30 group-hover:opacity-60 transition-opacity duration-500 grayscale group-hover:grayscale-0"></div>
+                             <div class="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent"></div>
+                            
+                            <div class="relative z-10 p-8 md:p-16 h-full flex flex-col justify-end">
+                                <div class="text-neon-cyan text-xs font-bold tracking-widest mb-2">CASE_STUDY_02</div>
+                                <h3 class="text-3xl md:text-5xl font-display font-bold text-white mb-4 group-hover:text-neon-cyan transition-colors">
+                                    ZERO-TRUST ARCHITECTURE
+                                </h3>
+                                <p class="text-gray-400 max-w-xl mb-6">
+                                    Re-architected legacy authentication systems for a cloud-native SaaS provider. Implemented strict identity verification, reducing lateral movement risk by 95%.
+                                </p>
+                                <div class="flex gap-4">
+                                    <span class="px-3 py-1 border border-neon-cyan text-neon-cyan text-xs">KUBERNETES</span>
+                                    <span class="px-3 py-1 border border-gray-600 text-gray-400 text-xs">OAUTH2</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div><br>
+
+                    <!-- PROJECT 3 -->
+                    <div class="sticky top-0 h-screen flex items-center justify-center py-10 card-project">
+                        <div class="w-full h-full md:h-[80vh] bg-neutral-900 border border-gray-800 relative overflow-hidden group">
+                             <!-- Background Image Mockup -->
+                             <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=2070&auto=format&fit=crop')] bg-cover bg-center opacity-30 group-hover:opacity-60 transition-opacity duration-500 grayscale group-hover:grayscale-0"></div>
+                             <div class="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent"></div>
+                            
+                            <div class="relative z-10 p-8 md:p-16 h-full flex flex-col justify-end">
+                                <div class="text-neon-pink text-xs font-bold tracking-widest mb-2">CASE_STUDY_03</div>
+                                <h3 class="text-3xl md:text-5xl font-display font-bold text-white mb-4 group-hover:text-neon-pink transition-colors">
+                                    AUTOMATED SOC DASHBOARD
+                                </h3>
+                                <p class="text-gray-400 max-w-xl mb-6">
+                                    Built a custom SIEM visualization tool that aggregates logs from AWS, Azure, and On-Prem firewalls. Reduced false positive analysis time by 60%.
+                                </p>
+                                <div class="flex gap-4">
+                                    <span class="px-3 py-1 border border-neon-green text-neon-green text-xs">PYTHON</span>
+                                    <span class="px-3 py-1 border border-gray-600 text-gray-400 text-xs">ELASTIC STACK</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div><br>
+
+                </div>
+            </section>
+
+            <!-- CONTACT SECTION: THE HANDSHAKE -->
+            <footer id="contact" class="h-screen flex flex-col items-center justify-center bg-void relative overflow-hidden">
+                <div class="absolute inset-0 opacity-10 pointer-events-none">
+                    <div class="h-full w-full bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-neon-green via-void to-void"></div>
+                </div>
+
+                <div class="z-10 text-center max-w-2xl px-6">
+                    <h2 class="text-2xl text-neon-green font-mono mb-8 hacker-scramble">CONNECTION_ESTABLISHED</h2>
+                    <h3 class="text-5xl md:text-7xl font-display font-bold text-white mb-8 tracking-tighter">
+                        READY TO <span class="text-transparent bg-clip-text bg-gradient-to-r from-neon-green to-neon-cyan">SECURE</span> THE FUTURE?
+                    </h3>
+                    
+                    <div class="flex flex-col md:flex-row gap-6 justify-center items-center mt-12">
+                        <a href="mailto:secure@example.com" class="group relative px-8 py-4 bg-transparent border border-neon-green overflow-hidden">
+                            <div class="absolute inset-0 w-0 bg-neon-green transition-all duration-[250ms] ease-out group-hover:w-full opacity-10"></div>
+                            <span class="relative text-neon-green font-mono tracking-widest group-hover:text-white transition-colors">INITIATE_EMAIL_PROTOCOL</span>
+                        </a>
+                        
+                        <a href="#" class="text-gray-500 hover:text-white transition-colors text-sm font-mono tracking-widest">
+                            [ LINKEDIN_PROFILE ]
+                        </a>
+                    </div>
+                </div>
+
+                <div class="absolute bottom-6 w-full text-center text-xs text-gray-700 font-mono">
+                    <p>ENCRYPTED CONNECTION // 2024</p>
+                </div>
+            </footer>
+
+        </div>
+    </main>
+
+    <!-- 4. ANIMATION LIBRARIES (CDN) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.29/dist/lenis.min.js"></script>
+
+    <!-- 5. JAVASCRIPT LOGIC -->
+    <script>
+        // 1. LENIS SMOOTH SCROLL
+        const lenis = new Lenis({
+            duration: 1.2,
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+            direction: 'vertical',
+            gestureDirection: 'vertical',
+            smooth: true,
+            mouseMultiplier: 1,
+            smoothTouch: false,
+            touchMultiplier: 2,
+        });
+
+        function raf(time) {
+            lenis.raf(time);
+            requestAnimationFrame(raf);
+        }
+        requestAnimationFrame(raf);
+
+        // 2. GSAP INTEGRATION
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Parallax for Hero Text
+        gsap.to("#hero h1", {
+            y: 100,
+            opacity: 0,
+            scrollTrigger: {
+                trigger: "#hero",
+                start: "top top",
+                end: "bottom top",
+                scrub: true
+            }
+        });
+
+        // About Section Reveal
+        gsap.from("#about p", {
+            y: 50,
+            opacity: 0,
+            duration: 1,
+            stagger: 0.2,
+            scrollTrigger: {
+                trigger: "#about",
+                start: "top 70%",
+                toggleActions: "play none none reverse"
+            }
+        });
+
+        // Project Cards Sticky Animation Scale Effect
+        // (Optional: Makes cards shrink slightly as they stack)
+        const cards = gsap.utils.toArray('.card-project');
+        cards.forEach((card, index) => {
+            gsap.to(card.querySelector('div'), {
+                scale: 0.95,
+                opacity: 0.5,
+                scrollTrigger: {
+                    trigger: card,
+                    start: "top top",
+                    end: "bottom top", // Ends when next card hits top
+                    scrub: true,
+                    id: `card-${index}`
+                }
+            });
+        });
+
+        // 3. TEXT HACKER EFFECT
+        const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ!@#$%^&*()_+-=[]{}|;:,.<>?";
+        
+        document.querySelectorAll(".hacker-scramble").forEach(element => {
+            element.onmouseover = event => {  
+                let iteration = 0;
+                const interval = setInterval(() => {
+                    event.target.innerText = event.target.innerText
+                        .split("")
+                        .map((letter, index) => {
+                            if(index < iteration) {
+                                return event.target.dataset.value[index];
+                            }
+                            return letters[Math.floor(Math.random() * 26)]
+                        })
+                        .join("");
+                    
+                    if(iteration >= event.target.dataset.value.length){ 
+                        clearInterval(interval);
+                    }
+                    
+                    iteration += 1 / 3;
+                }, 30);
+            }
+            // Store original text
+            element.dataset.value = element.innerText;
+        });
+
+        // Run hacker effect once on load for Hero subtitle
+        setTimeout(() => {
+            const heroSubtitle = document.querySelector("#hero p");
+            if(heroSubtitle) heroSubtitle.dispatchEvent(new MouseEvent('mouseover'));
+        }, 1000);
+
+        // 4. CUSTOM CURSOR LOGIC
+        const cursor = document.getElementById('cursor');
+        
+        // Move cursor
+        document.addEventListener('mousemove', (e) => {
+            gsap.to(cursor, {
+                x: e.clientX,
+                y: e.clientY,
+                duration: 0.1,
+                ease: "power2.out"
+            });
+        });
+
+        // Hover effect for links/buttons
+        const hoverables = document.querySelectorAll('a, .card-project');
+        hoverables.forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                gsap.to(cursor, { scale: 3, borderColor: '#ff0055', duration: 0.3 });
+                cursor.firstElementChild.style.backgroundColor = '#ff0055';
+            });
+            el.addEventListener('mouseleave', () => {
+                gsap.to(cursor, { scale: 1, borderColor: '#00ff41', duration: 0.3 });
+                cursor.firstElementChild.style.backgroundColor = '#00ff41';
+            });
+        });
+
+    </script>
+</body>
+</html># port
